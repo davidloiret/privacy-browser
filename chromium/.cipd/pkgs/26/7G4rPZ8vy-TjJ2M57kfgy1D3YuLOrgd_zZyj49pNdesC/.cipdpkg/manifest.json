@@ -1,0 +1,19 @@
+{
+  "format_version": "1.1",
+  "package_name": "infra/tools/luci/cas/mac-arm64",
+  "version_file": ".versions/cas.cipd_version",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "cas",
+      "size": 26718034,
+      "executable": true,
+      "hash": "Onxvcvnv7l-KF3JTqlQ84AggSv9h8i1c_ZRWpVu7i74C"
+    },
+    {
+      "name": ".versions/cas.cipd_version",
+      "size": 119,
+      "hash": "0VqmKWsaa_kEXUanA-9Cv8j7cvIYbzyUg4pILFvX9fcC"
+    }
+  ]
+}

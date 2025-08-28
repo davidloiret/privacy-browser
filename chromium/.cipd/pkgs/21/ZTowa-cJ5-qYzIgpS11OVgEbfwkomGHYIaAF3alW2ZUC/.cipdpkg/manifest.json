@@ -1,0 +1,64 @@
+{
+  "format_version": "1.1",
+  "package_name": "chromium/third_party/updater/chromium_mac_amd64",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Helpers/ksadmin",
+      "size": 2790460,
+      "executable": true,
+      "hash": "Ye6Sc99yAvY8zTh3oIMNKUWAHmsglf0dY6iKbPq-LdkC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Helpers/ksinstall",
+      "size": 2059868,
+      "executable": true,
+      "hash": "hfPly0zR0ZZaG80qHQCZOHexChKE_onV6QwezJw8hdQC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Info.plist",
+      "size": 1093,
+      "hash": "6dyrU45YANsDvLM8P2X1HdHtflkwKrwDrmjhVnV5_3UC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/MacOS/ChromiumSoftwareUpdate",
+      "size": 8352,
+      "executable": true,
+      "hash": "ib_ljvU_i9iV0BnmqzCe0IXgYlXf-35f3D2OvbGpxoEC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Resources/ChromiumSoftwareUpdateAgent.app/Contents/Info.plist",
+      "size": 1114,
+      "hash": "dEG73FTFkEu3AuAvFs-0uapiXs5Q6YPhUpViIEZwq0cC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Resources/ChromiumSoftwareUpdateAgent.app/Contents/MacOS/ChromiumSoftwareUpdateAgent",
+      "size": 3005588,
+      "executable": true,
+      "hash": "G1kg8fwM0jLu25CHXzZ9M7GvKE8ED10e0bJVA6CyITkC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/launcher",
+      "size": 24492,
+      "executable": true,
+      "hash": "kDEb6IPHEFtROC7PQSYmUGJ-MVMSq57fwk_Ug232VlEC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Info.plist",
+      "size": 1379,
+      "hash": "8UzruUKU4pO06xRXti3w79N3FICu9VSssINbV1RUs1EC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/MacOS/ChromiumUpdater_test",
+      "size": 5899592,
+      "executable": true,
+      "hash": "rfUG9Omvv4q-GhR0NVfkiqMUiC4VLzsvL4M4rnwBceYC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/PkgInfo",
+      "size": 8,
+      "hash": "glAhkclISwTWhTdPmHmgBmBpxJuKyuegSwHTjQfo7KAC"
+    }
+  ]
+}

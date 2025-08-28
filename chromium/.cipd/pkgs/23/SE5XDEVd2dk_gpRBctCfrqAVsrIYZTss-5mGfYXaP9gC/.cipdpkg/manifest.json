@@ -1,0 +1,64 @@
+{
+  "format_version": "1.1",
+  "package_name": "chromium/third_party/updater/chromium_mac_arm64",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Helpers/ksadmin",
+      "size": 2529664,
+      "executable": true,
+      "hash": "BnSfjgX0VkFB-y8rbgl4GKlzH2EsQWsW92mI4FQxaNYC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Helpers/ksinstall",
+      "size": 1876512,
+      "executable": true,
+      "hash": "Wux1YngoBchWKJYnGUDfy_Yh2vO6Q4XungU4FxileWMC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Info.plist",
+      "size": 1093,
+      "hash": "6dyrU45YANsDvLM8P2X1HdHtflkwKrwDrmjhVnV5_3UC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/MacOS/ChromiumSoftwareUpdate",
+      "size": 16848,
+      "executable": true,
+      "hash": "KIUAcNuqpY4mZXHPpLD6wxo7kwq-foHS0xyxdNDm7qYC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Resources/ChromiumSoftwareUpdateAgent.app/Contents/Info.plist",
+      "size": 1114,
+      "hash": "dEG73FTFkEu3AuAvFs-0uapiXs5Q6YPhUpViIEZwq0cC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/ChromiumSoftwareUpdate.bundle/Contents/Resources/ChromiumSoftwareUpdateAgent.app/Contents/MacOS/ChromiumSoftwareUpdateAgent",
+      "size": 2746272,
+      "executable": true,
+      "hash": "mMye1RNEWDFGIxoqLTcugHDMaFh0svcX6Dg-5j_b00cC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Helpers/launcher",
+      "size": 37184,
+      "executable": true,
+      "hash": "q2UQ6NhMnNmlmlRZPHstHlereci4L5LYsG4wgvJJ_aMC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/Info.plist",
+      "size": 1379,
+      "hash": "qYUWp_hRfBZeyB7-7Xj_nE9I99DOn25KKedgdesxilIC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/MacOS/ChromiumUpdater_test",
+      "size": 5260400,
+      "executable": true,
+      "hash": "7Nh2F82lrenjhyeDCZ3qMnZ90QuHkP_9a6Eoyvdi4-sC"
+    },
+    {
+      "name": "ChromiumUpdater_test.app/Contents/PkgInfo",
+      "size": 8,
+      "hash": "glAhkclISwTWhTdPmHmgBmBpxJuKyuegSwHTjQfo7KAC"
+    }
+  ]
+}

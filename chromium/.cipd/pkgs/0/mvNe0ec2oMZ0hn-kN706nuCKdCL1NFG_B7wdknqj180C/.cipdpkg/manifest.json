@@ -1,0 +1,20 @@
+{
+  "format_version": "1.1",
+  "package_name": "gn/gn/mac-arm64",
+  "version_file": ".versions/gn.cipd_version",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "gn",
+      "size": 2037616,
+      "executable": true,
+      "hash": "BwPE0GNuDws3WQk9Wfk2YsxAvvcAJWEU63g7YebEtwMC"
+    },
+    {
+      "name": ".versions/gn.cipd_version",
+      "size": 104,
+      "hash": "RAMBIbZ8X7YktLpqUibzmJmVviPL1NGQZ6bS82hzJ64C"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.1",
+  "package_name": "infra/tools/luci/swarming/mac-arm64",
+  "version_file": ".versions/swarming.cipd_version",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "swarming",
+      "size": 26895778,
+      "executable": true,
+      "hash": "xHapamRnVqcMKq1myOQCPRt5ZjbgNISwElQSDj2u5EYC"
+    },
+    {
+      "name": ".versions/swarming.cipd_version",
+      "size": 124,
+      "hash": "jrpZvakKZJYmMnvNdi0UcvAinMJ3dUbnUQ-iA6E1gTIC"
+    }
+  ]
+}

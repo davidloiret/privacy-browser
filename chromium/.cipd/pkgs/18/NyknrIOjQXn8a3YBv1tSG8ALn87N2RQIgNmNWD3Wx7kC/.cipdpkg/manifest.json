@@ -1,0 +1,89 @@
+{
+  "format_version": "1.1",
+  "package_name": "chromium/third_party/updater/chrome_mac_universal_prod",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "GoogleUpdater.app/Contents/CodeResources",
+      "size": 1885,
+      "hash": "E3McMqo946XfV_7c1z44BiTLNo10-RDSEzd7zBsrS7UC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Helpers/ksadmin",
+      "size": 4696000,
+      "executable": true,
+      "hash": "nBohvvS8fGZFHA9g6lq4Wlebhk_H2lYb3F62RWP3UrUC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Helpers/ksinstall",
+      "size": 3571392,
+      "executable": true,
+      "hash": "VTooXzuIUGZZztI9xzw2TpIVNrPaeEU0iRDu6nf3X0QC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Info.plist",
+      "size": 1085,
+      "hash": "StJYBwU8E_Ww7R1M2J9QDyk-I-xynEynIPt-h4rFRLsC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/MacOS/GoogleSoftwareUpdate",
+      "size": 84304,
+      "executable": true,
+      "hash": "PycacsxeE20ioAbp8w1QfnufOi139IWfPtyEul1sR0YC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/MacOS/ksadmin",
+      "size": 0,
+      "symlink": "../Helpers/ksadmin"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Resources/GoogleSoftwareUpdateAgent.app/Contents/Info.plist",
+      "size": 1106,
+      "hash": "xjjDuYOIzgy7EHsZjEZsszUlWbVWzUbrhKofaYNAZF4C"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Resources/GoogleSoftwareUpdateAgent.app/Contents/MacOS/GoogleSoftwareUpdateAgent",
+      "size": 5091840,
+      "executable": true,
+      "hash": "zFolEkJez98TCg4gOIb-BE1geD9o_dpVEJh2bvjMYLQC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Resources/GoogleSoftwareUpdateAgent.app/Contents/_CodeSignature/CodeResources",
+      "size": 2200,
+      "hash": "ZobeEKKKL-EbNsu4bcusyCfPxOoRa02r8YReWu5inpsC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/_CodeSignature/CodeResources",
+      "size": 4093,
+      "hash": "KBQ09Cc5XNbjytsoJaAFGwVoTVP9U7BBAkD9zFTLexoC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Helpers/launcher",
+      "size": 120992,
+      "executable": true,
+      "hash": "cx_fKzV1nCAPmgXLaOHaRXnmmyRMYgXeizk0fK5A9fgC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/Info.plist",
+      "size": 1355,
+      "hash": "Bd30f1WEeTF_VHplCpHniO62dcJU6NVApktCK2FpOpwC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/MacOS/GoogleUpdater",
+      "size": 9870752,
+      "executable": true,
+      "hash": "RyKJ1oibgV7C9tdEMb7sCsqDJTimQxbMk_O98hU1tBsC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/PkgInfo",
+      "size": 8,
+      "hash": "glAhkclISwTWhTdPmHmgBmBpxJuKyuegSwHTjQfo7KAC"
+    },
+    {
+      "name": "GoogleUpdater.app/Contents/_CodeSignature/CodeResources",
+      "size": 3038,
+      "hash": "E9IXXtbROhEd1szS0x986lT1Iz0Tk3jtUxTRG9lWEr0C"
+    }
+  ]
+}

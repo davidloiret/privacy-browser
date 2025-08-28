@@ -1,0 +1,19 @@
+{
+  "format_version": "1.1",
+  "package_name": "build/siso/mac-arm64",
+  "version_file": ".versions/siso.cipd_version",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "siso",
+      "size": 41079186,
+      "executable": true,
+      "hash": "9ESnufUdWQFsKGbduDB-II3a4MZgJ0UFKxz1wJc-2VkC"
+    },
+    {
+      "name": ".versions/siso.cipd_version",
+      "size": 109,
+      "hash": "-MtcZ58txmepDIcKCJrFJuj20UBASwes_URW1lNPTX0C"
+    }
+  ]
+}

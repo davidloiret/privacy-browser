@@ -1,0 +1,119 @@
+# BUILD.gn configuration for DRM debugging
+# This file shows the GN build configuration needed for DRM debugging
+
+# Add to chrome/browser/BUILD.gn
+import("//build/config/features.gni")
+
+# DRM Debug feature flag
+declare_args() {
+  # Enable DRM debugging functionality
+  enable_drm_debug = is_debug
+}
+
+# DRM Debug Service target
+if (enable_drm_debug) {
+  static_library("drm_debug_service") {
+    sources = [
+      "media/drm_debug_service.cc",
+      "media/drm_debug_service.h",
+      "media/drm_debug_config.h",
+    ]
+
+    deps = [
+      "//base",
+      "//chrome/browser:browser_process",
+      "//chrome/browser/profiles:profile",
+      "//components/keyed_service/core",
+      "//media/base",
+      "//url",
+    ]
+
+    if (is_linux || is_chromeos) {
+      deps += [ "//base:i18n" ]
+    }
+
+    defines = [
+      "ENABLE_DRM_DEBUG=1",
+    ]
+
+    # Include in browser sources
+    visibility = [
+      "//chrome/browser",
+      "//chrome/browser/media",
+    ]
+  }
+}
+
+# Add to main browser target
+# In chrome/browser/BUILD.gn, add to browser sources:
+if (enable_drm_debug) {
+  deps += [ ":drm_debug_service" ]
+  sources += [
+    "media/drm_debug_service.cc",
+    "media/drm_debug_service.h", 
+    "media/drm_debug_config.h",
+  ]
+}
+
+# Media pipeline modifications
+# Add to media/base/BUILD.gn
+if (enable_drm_debug) {
+  defines += [ "ENABLE_DRM_DEBUG=1" ]
+  
+  # Additional dependencies for debugging
+  deps += [
+    "//chrome/browser/media:drm_debug_service",
+  ]
+}
+
+# CDM modifications  
+# Add to media/cdm/BUILD.gn
+if (enable_drm_debug) {
+  defines += [ "ENABLE_DRM_DEBUG=1" ]
+  
+  deps += [
+    "//chrome/browser/media:drm_debug_service",
+  ]
+}
+
+# Content modifications
+# Add to content/renderer/media/BUILD.gn
+if (enable_drm_debug) {
+  defines += [ "ENABLE_DRM_DEBUG=1" ]
+}
+
+# Test targets
+if (enable_drm_debug) {
+  test("drm_debug_unittests") {
+    sources = [
+      "media/drm_debug_service_unittest.cc",
+    ]
+
+    deps = [
+      ":drm_debug_service",
+      "//base/test:test_support",
+      "//testing/gtest",
+    ]
+  }
+}
+
+# Feature configuration
+# Add to build/config/features.gni
+declare_args() {
+  # Enable DRM debugging support in Privacy Browser
+  enable_drm_debug = false
+}
+
+# Conditional compilation
+config("drm_debug_config") {
+  if (enable_drm_debug) {
+    defines = [ "ENABLE_DRM_DEBUG=1" ]
+  }
+}
+
+# Example usage in args.gn:
+# enable_drm_debug = true
+# is_debug = true  
+# symbol_level = 2
+# enable_media_drm = true
+# proprietary_codecs = true

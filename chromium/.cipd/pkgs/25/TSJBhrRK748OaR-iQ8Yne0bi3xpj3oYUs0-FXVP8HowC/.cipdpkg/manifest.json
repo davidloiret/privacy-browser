@@ -1,0 +1,19 @@
+{
+  "format_version": "1.1",
+  "package_name": "infra/tools/luci/isolate/mac-arm64",
+  "version_file": ".versions/isolate.cipd_version",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "isolate",
+      "size": 24050594,
+      "executable": true,
+      "hash": "vBufO5aima5XhSH7KWucnuL_dI741VsB49ruqQTtT2wC"
+    },
+    {
+      "name": ".versions/isolate.cipd_version",
+      "size": 123,
+      "hash": "Qh0MlVj9Mwx5IGtYVGnWjuJ7-yI2qL1ld4m5IRi1frkC"
+    }
+  ]
+}

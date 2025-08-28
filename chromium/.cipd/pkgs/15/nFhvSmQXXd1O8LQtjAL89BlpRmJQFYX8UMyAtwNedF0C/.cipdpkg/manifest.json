@@ -1,0 +1,64 @@
+{
+  "format_version": "1.1",
+  "package_name": "chromium/third_party/updater/chrome_mac_universal",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Helpers/ksadmin",
+      "size": 4644976,
+      "executable": true,
+      "hash": "VMQDcYrzLdUAb_IiRGEQVil8I_g8Mqhu3gMwiOFD0R4C"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Helpers/ksinstall",
+      "size": 3520352,
+      "executable": true,
+      "hash": "nooqdpljUFJzEOgcOvjHeJusCqriIqothT5YrzGc0IAC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Info.plist",
+      "size": 1085,
+      "hash": "StJYBwU8E_Ww7R1M2J9QDyk-I-xynEynIPt-h4rFRLsC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/MacOS/GoogleSoftwareUpdate",
+      "size": 49616,
+      "executable": true,
+      "hash": "3vSpzGVLWhfts7g6NKjQ3KHk-93_e6J1iMGboyBFYWcC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Resources/GoogleSoftwareUpdateAgent.app/Contents/Info.plist",
+      "size": 1106,
+      "hash": "xjjDuYOIzgy7EHsZjEZsszUlWbVWzUbrhKofaYNAZF4C"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/GoogleSoftwareUpdate.bundle/Contents/Resources/GoogleSoftwareUpdateAgent.app/Contents/MacOS/GoogleSoftwareUpdateAgent",
+      "size": 5040752,
+      "executable": true,
+      "hash": "qSdn47cTeiZTAtA4jbKadoC1hILZtKQm3nC4zB_4r1sC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Helpers/launcher",
+      "size": 86320,
+      "executable": true,
+      "hash": "Bf1QNWuvxm9l3dhtpuJx-8ox9iQfhe1YLwT_vIwc7DwC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/Info.plist",
+      "size": 1370,
+      "hash": "r3fNzxMHwuIuSlOLo_UvbC7fL92iQI06JoZZziul89cC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/MacOS/GoogleUpdater_test",
+      "size": 9803296,
+      "executable": true,
+      "hash": "zte0Ji8m3MJgypD3fCEOFs8QStC22A7zTIkfFsTMLQwC"
+    },
+    {
+      "name": "GoogleUpdater_test.app/Contents/PkgInfo",
+      "size": 8,
+      "hash": "glAhkclISwTWhTdPmHmgBmBpxJuKyuegSwHTjQfo7KAC"
+    }
+  ]
+}

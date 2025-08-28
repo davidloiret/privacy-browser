@@ -1,0 +1,70 @@
+// Patch for media/cdm/cdm_wrapper.cc  
+// This patch intercepts content at the CDM (Content Decryption Module) level
+
+--- a/media/cdm/cdm_wrapper.cc
++++ b/media/cdm/cdm_wrapper.cc
+@@ -12,6 +12,10 @@
+ #include "media/base/limits.h"
+ #include "media/cdm/cdm_helpers.h"
+ #include "media/cdm/cdm_type_conversion.h"
++
++// Privacy Browser: Add DRM debugging support
++#include "chrome/browser/media/drm_debug_service.h"
++#include "base/files/file_util.h"
+ 
+ namespace media {
+ 
+@@ -189,6 +193,41 @@ void CdmWrapper::OnResolveKeyStatusPromise(uint32_t promise_id,
+   cb.Run(CdmPromise::RESOLVED);
+ }
+ 
++// Privacy Browser: Intercept decrypted content for debugging
++void CdmWrapper::InterceptDecryptedContent(
++    const cdm::InputBuffer_2& encrypted_buffer,
++    cdm::DecryptedBlock* decrypted_block) {
++#if defined(ENABLE_DRM_DEBUG)
++  static drm_debug::DrmDebugService* debug_service = nullptr;
++  if (!debug_service) {
++    debug_service = new drm_debug::DrmDebugService();
++    debug_service->SetEnabled(true);
++  }
++  
++  if (debug_service->IsEnabled() && decrypted_block && 
++      decrypted_block->DecryptedBuffer() && 
++      decrypted_block->DecryptedBuffer()->Size() > 0) {
++    
++    const uint8_t* data = decrypted_block->DecryptedBuffer()->Data();
++    size_t size = decrypted_block->DecryptedBuffer()->Size();
++    
++    if (data && size > 0) {
++      std::vector<uint8_t> content_data(data, data + size);
++      
++      // Generate session ID from encrypted buffer if available
++      std::string session_id = "unknown";
++      if (encrypted_buffer.key_id && encrypted_buffer.key_id_size > 0) {
++        session_id = std::string(reinterpret_cast<const char*>(encrypted_buffer.key_id),
++                                encrypted_buffer.key_id_size);
++      }
++      
++      // Save the decrypted content
++      debug_service->SaveDecryptedContent(
++          GURL("unknown://cdm"), session_id, content_data, "video");
++    }
++  }
++#endif  // ENABLE_DRM_DEBUG
++}
++
+ void CdmWrapper::Decrypt(const cdm::InputBuffer_2& encrypted_buffer,
+                         cdm::DecryptedBlock* decrypted_block) {
+   DCHECK(decrypted_block);
+@@ -210,6 +249,10 @@ void CdmWrapper::Decrypt(const cdm::InputBuffer_2& encrypted_buffer,
+   
+   cdm::Status status = cdm_->Decrypt(encrypted_buffer, decrypted_block);
+   
++  // Privacy Browser: Intercept successful decryption
++  if (status == cdm::kSuccess) {
++    InterceptDecryptedContent(encrypted_buffer, decrypted_block);
++  }
++  
+   if (status != cdm::kSuccess) {
+     DVLOG(1) << "CDM decrypt failed with status: " << status;

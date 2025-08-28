@@ -1,0 +1,44 @@
+// Patch for media/base/decoder_buffer.cc
+// This patch intercepts decrypted content in the media pipeline
+
+--- a/media/base/decoder_buffer.cc
++++ b/media/base/decoder_buffer.cc
+@@ -8,6 +8,10 @@
+ #include "base/logging.h"
+ #include "media/base/decrypt_config.h"
+ #include "media/base/timestamp_constants.h"
++
++// Privacy Browser: Add DRM debugging support
++#include "chrome/browser/media/drm_debug_service.h"
++#include "content/public/browser/browser_context.h"
+ 
+ namespace media {
+ 
+@@ -156,6 +160,28 @@ scoped_refptr<DecoderBuffer> DecoderBuffer::CopyFrom(const uint8_t* data,
+   return buffer;
+ }
+ 
++// Privacy Browser: Hook for intercepting decrypted content
++void DecoderBuffer::OnDecryptionComplete(const GURL& source_url,
++                                       const std::string& session_id) {
++#if defined(ENABLE_DRM_DEBUG)
++  // Get the DRM debug service
++  static drm_debug::DrmDebugService* debug_service = nullptr;
++  if (!debug_service) {
++    debug_service = new drm_debug::DrmDebugService();
++    debug_service->SetEnabled(true);  // Enable by default for debugging
++  }
++  
++  if (debug_service->IsEnabled() && data_ && data_size_ > 0) {
++    std::vector<uint8_t> content_data(data_, data_ + data_size_);
++    
++    // Save the decrypted content to disk
++    debug_service->SaveDecryptedContent(
++        source_url, session_id, content_data, "video");
++  }
++#endif  // ENABLE_DRM_DEBUG
++}
++
+ // static
+ scoped_refptr<DecoderBuffer> DecoderBuffer::CreateEOSBuffer() {
+   return base::WrapRefCounted(new DecoderBuffer(nullptr, 0));

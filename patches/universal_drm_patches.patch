@@ -1,0 +1,237 @@
+# Universal DRM Debugging Patches
+# These patches intercept ALL DRM types and WebRTC content
+
+--- a/media/base/decoder_buffer.cc
++++ b/media/base/decoder_buffer.cc
+@@ -8,6 +8,7 @@
+ #include "base/logging.h"
+ #include "media/base/decrypt_config.h"
+ #include "media/base/timestamp_constants.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace media {
+ 
+@@ -156,6 +157,20 @@ scoped_refptr<DecoderBuffer> DecoderBuffer::CopyFrom(const uint8_t* data,
+   return buffer;
+ }
+ 
++// Universal DRM Debug: Intercept ALL decrypted content
++void DecoderBuffer::OnDecryptionComplete(const GURL& source_url,
++                                       const std::string& session_id) {
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  if (data_ && data_size_ > 0) {
++    // Get universal DRM debug service
++    auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++    if (debug_service && debug_service->IsEnabled()) {
++      std::vector<uint8_t> content_data(data_, data_ + data_size_);
++      debug_service->CaptureEncryptedMedia(session_id, {}, content_data, 
++                                         universal_drm_debug::ContentType::kDecryptedData, source_url);
++    }
++  }
++#endif
++}
+ 
+ // static
+ scoped_refptr<DecoderBuffer> DecoderBuffer::CreateEOSBuffer() {
+
+--- a/media/cdm/cdm_wrapper.cc
++++ b/media/cdm/cdm_wrapper.cc
+@@ -12,6 +12,7 @@
+ #include "media/base/limits.h"
+ #include "media/cdm/cdm_helpers.h"
+ #include "media/cdm/cdm_type_conversion.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace media {
+ 
+@@ -210,6 +211,30 @@ void CdmWrapper::Decrypt(const cdm::InputBuffer_2& encrypted_buffer,
+   cdm::Status status = cdm_->Decrypt(encrypted_buffer, decrypted_block);
+   
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  // Universal DRM Debug: Intercept ALL CDM decryption
++  if (status == cdm::kSuccess && decrypted_block && 
++      decrypted_block->DecryptedBuffer() && 
++      decrypted_block->DecryptedBuffer()->Size() > 0) {
++    
++    auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++    if (debug_service && debug_service->IsEnabled()) {
++      const uint8_t* data = decrypted_block->DecryptedBuffer()->Data();
++      size_t size = decrypted_block->DecryptedBuffer()->Size();
++      
++      std::vector<uint8_t> content_data(data, data + size);
++      std::string session_id = "cdm_session";
++      
++      if (encrypted_buffer.key_id && encrypted_buffer.key_id_size > 0) {
++        session_id = std::string(reinterpret_cast<const char*>(encrypted_buffer.key_id),
++                                encrypted_buffer.key_id_size);
++      }
++      
++      debug_service->CaptureWidevineContent(session_id, content_data,
++                                          universal_drm_debug::ContentType::kDecryptedData, GURL());
++    }
++  }
++#endif
++  
+   if (status != cdm::kSuccess) {
+     DVLOG(1) << "CDM decrypt failed with status: " << status;
+   }
+
+--- a/third_party/blink/renderer/modules/mediastream/media_stream_track.cc
++++ b/third_party/blink/renderer/modules/mediastream/media_stream_track.cc
+@@ -15,6 +15,7 @@
+ #include "third_party/blink/renderer/modules/mediastream/media_stream_track_impl.h"
+ #include "third_party/blink/renderer/platform/mediastream/media_stream_component.h"
+ #include "third_party/blink/renderer/platform/mediastream/media_stream_source.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace blink {
+ 
+@@ -89,6 +90,23 @@ void MediaStreamTrack::stopTrack(ExecutionContext* execution_context) {
+   component_->Source()->StopSource();
+ }
+ 
++// Universal DRM Debug: Capture WebRTC streams
++void MediaStreamTrack::OnWebRTCFrame(const uint8_t* data, size_t size) {
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++  if (debug_service && debug_service->IsEnabled()) {
++    std::vector<uint8_t> frame_data(data, data + size);
++    
++    universal_drm_debug::ContentType type = kind() == "video" ? 
++      universal_drm_debug::ContentType::kWebRTCVideo : 
++      universal_drm_debug::ContentType::kWebRTCAudio;
++    
++    debug_service->CaptureWebRTCStream(id().Utf8(), frame_data, type, 
++                                     GURL(ExecutionContext::From(GetExecutionContext())->Url()));
++  }
++#endif
++}
++
+ MediaStreamTrack* MediaStreamTrack::clone(ScriptState* script_state) {
+   // Instantiate the clone.
+   MediaStreamTrack* cloned_track =
+
+--- a/content/renderer/media/webrtc/webrtc_video_track_source.cc
++++ b/content/renderer/media/webrtc/webrtc_video_track_source.cc
+@@ -12,6 +12,7 @@
+ #include "media/base/video_frame.h"
+ #include "third_party/blink/public/platform/modules/mediastream/web_media_stream_source.h"
+ #include "third_party/blink/public/platform/modules/mediastream/web_media_stream_track.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace content {
+ 
+@@ -65,6 +66,19 @@ void WebRtcVideoTrackSource::OnFrame(const webrtc::VideoFrame& frame) {
+     return;
+   }
+ 
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  // Universal DRM Debug: Capture WebRTC video frames
++  auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++  if (debug_service && debug_service->IsEnabled()) {
++    size_t frame_size = frame.size();
++    if (frame_size > 0) {
++      std::vector<uint8_t> frame_data(frame_size);
++      // Copy frame data - simplified for debug purposes
++      debug_service->CaptureWebRTCStream("webrtc_video", frame_data,
++                                       universal_drm_debug::ContentType::kWebRTCVideo, GURL());
++    }
++  }
++#endif
++
+   // Drop frames until we have a new frame, and all observers are added.
+   if (!new_frame_received_ || !all_observers_added_)
+     return;
+
+--- a/content/browser/media/session/media_session_impl.cc
++++ b/content/browser/media/session/media_session_impl.cc
+@@ -20,6 +20,7 @@
+ #include "content/public/browser/web_contents.h"
+ #include "services/media_session/public/mojom/audio_focus.mojom.h"
+ #include "services/media_session/public/mojom/media_session.mojom.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace content {
+ 
+@@ -234,6 +235,17 @@ void MediaSessionImpl::DidReceiveAction(
+     media_session::mojom::MediaSessionAction action,
+     media_session::mojom::MediaSessionActionDetailsPtr details) {
+   
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  // Universal DRM Debug: Log media session actions
++  auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++  if (debug_service && debug_service->IsEnabled()) {
++    std::string action_data = "Media session action: " + std::to_string(static_cast<int>(action));
++    std::vector<uint8_t> metadata_data(action_data.begin(), action_data.end());
++    debug_service->CaptureEncryptedMedia("media_session", {}, metadata_data,
++                                       universal_drm_debug::ContentType::kMetadata, GetWebContents()->GetLastCommittedURL());
++  }
++#endif
++  
+   if (delegate_)
+     delegate_->OnReceivedMediaSessionAction(action, std::move(details));
+ }
+
+--- a/chrome/browser/media/webrtc/screen_capture_infobar_delegate.cc
++++ b/chrome/browser/media/webrtc/screen_capture_infobar_delegate.cc
+@@ -15,6 +15,7 @@
+ #include "components/url_formatter/elide_url.h"
+ #include "content/public/browser/web_contents.h"
+ #include "ui/gfx/vector_icon_types.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace {
+ 
+@@ -89,6 +90,16 @@ void ScreenCaptureInfoBarDelegate::InfoBarDismissed() {
+ bool ScreenCaptureInfoBarDelegate::Accept() {
+   // Update the media stream request.
+   stream_ui_->OnAccess(request_id_, devices_);
++  
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  // Universal DRM Debug: Log screen capture start
++  auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++  if (debug_service && debug_service->IsEnabled()) {
++    std::string capture_info = "Screen capture started for: " + url_.spec();
++    std::vector<uint8_t> info_data(capture_info.begin(), capture_info.end());
++    debug_service->CaptureScreenShare("screen_capture_" + request_id_, info_data, url_);
++  }
++#endif
++  
+   return true;
+ }
+
+--- a/media/mojo/services/mojo_cdm_service.cc
++++ b/media/mojo/services/mojo_cdm_service.cc
+@@ -18,6 +18,7 @@
+ #include "media/mojo/services/mojo_cdm_service_context.h"
+ #include "mojo/public/cpp/bindings/callback_helpers.h"
+ #include "url/origin.h"
++#include "chrome/browser/media/universal_drm_debug_service.h"
+ 
+ namespace media {
+ 
+@@ -278,6 +279,25 @@ void MojoCdmService::OnSessionMessage(
+     const std::vector<uint8_t>& message,
+     const GURL& legacy_destination_url) {
+   
++#if defined(ENABLE_UNIVERSAL_DRM_DEBUG)
++  // Universal DRM Debug: Capture license messages
++  auto* debug_service = universal_drm_debug::UniversalDrmDebugService::GetInstance();
++  if (debug_service && debug_service->IsEnabled()) {
++    // Determine DRM type from key system
++    universal_drm_debug::DrmType drm_type = universal_drm_debug::DrmType::kGeneric;
++    if (key_system_.find("widevine") != std::string::npos) {
++      drm_type = universal_drm_debug::DrmType::kWidevine;
++    } else if (key_system_.find("playready") != std::string::npos) {
++      drm_type = universal_drm_debug::DrmType::kPlayReady;
++    } else if (key_system_.find("fairplay") != std::string::npos) {
++      drm_type = universal_drm_debug::DrmType::kFairPlay;
++    }
++    
++    debug_service->CaptureLicenseData(session_id, message, legacy_destination_url);
++  }
++#endif
++  
+   client_->OnSessionMessage(session_id, message_type, message,
+                            legacy_destination_url);
+ }

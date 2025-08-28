@@ -1,0 +1,24 @@
+{
+  "format_version": "1.1",
+  "package_name": "chromium/third_party/enterprise_companion/chromium_mac_amd64",
+  "install_mode": "copy",
+  "actual_install_mode": "copy",
+  "files": [
+    {
+      "name": "ChromiumEnterpriseCompanion_test.app/Contents/Info.plist",
+      "size": 1325,
+      "hash": "wvn4-iRIk9OarZp7Agmpd7NFx89zDEc8tTAjXHMJqckC"
+    },
+    {
+      "name": "ChromiumEnterpriseCompanion_test.app/Contents/MacOS/ChromiumEnterpriseCompanion_test",
+      "size": 18387760,
+      "executable": true,
+      "hash": "bEiwHvvuLO-O2aBe-RKw5phHptFyAoEXp3KxpiZmpkEC"
+    },
+    {
+      "name": "ChromiumEnterpriseCompanion_test.app/Contents/PkgInfo",
+      "size": 8,
+      "hash": "glAhkclISwTWhTdPmHmgBmBpxJuKyuegSwHTjQfo7KAC"
+    }
+  ]
+}
